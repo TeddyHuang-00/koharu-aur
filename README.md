@@ -10,7 +10,7 @@ derived.
 
 ## How it works
 
-`.github/workflows/update.yml` runs every six hours. `scripts/render.sh` reads
+`.github/workflows/update.yml` runs twice a day. `scripts/render.sh` reads
 the latest upstream release (asset names and SHA-256 digests from the GitHub
 API), compares it with the package's current `.SRCINFO` on the AUR, and when
 upstream has moved on renders `PKGBUILD.in` into a package directory, which

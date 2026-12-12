@@ -1,12 +1,14 @@
 # Keeps koharu-bin on the AUR in step with the latest GitHub release of
-# koharu-rs/koharu. Runs every six hours, or by hand:
+# koharu-rs/koharu. Twice a day. Or by hand:
 #   gh workflow run update.yml                  # check for a new release
 #   gh workflow run update.yml -f force=true    # republish the template (pkgrel+1)
 name: Update AUR package
 
 on:
   schedule:
-    - cron: "41 */6 * * *"
+    # Upstream ships releases faster than its build-artifact workflow
+    # finishes; a six-hour check would race it. Twice a day is enough.
+    - cron: "41 6,18 * * *"
   workflow_dispatch:
     inputs:
       force:
